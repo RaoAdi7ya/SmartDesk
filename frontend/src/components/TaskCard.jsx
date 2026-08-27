@@ -1,19 +1,24 @@
-import { useState } from "react";
-
 function TaskCard(props) {
-  const [completed, setCompleted] = useState(props.completed);
-
   return (
     <div>
       <h3>{props.title}</h3>
 
       <p>Priority: {props.priority}</p>
 
-      <p>Status: {completed ? "Completed" : "Pending"}</p>
+      <p>Status: {props.completed ? "Completed" : "Pending"}</p>
 
-      <button onClick={() => setCompleted(!completed)}>
-        {completed ? "Mark Pending" : "Mark Complete"}
+      <button
+        onClick={() =>
+          props.onToggleComplete({
+            id: props.id,
+            completed: props.completed,
+          })
+        }
+      >
+        {props.completed ? "Mark Pending" : "Mark Complete"}
       </button>
+
+      <button onClick={() => props.onDelete(props.id)}>Delete</button>
     </div>
   );
 }
